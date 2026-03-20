@@ -1,0 +1,21 @@
+[Unit]
+Description=Rent Aggregator — apartment search bot
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/rent-aggregator
+ExecStart=/root/rent-aggregator/rent-aggregator
+EnvironmentFile=/root/rent-aggregator/.env
+Restart=on-failure
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+
+# Graceful shutdown: SIGTERM → ждём завершения текущего цикла.
+KillSignal=SIGTERM
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

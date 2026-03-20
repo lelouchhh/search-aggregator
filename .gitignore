@@ -1,0 +1,9 @@
+rent-aggregator
+*.exe
+_req.txt
+_ANTIBLOCK.md
+.env
+*.md
+.idea
+.claude
+Makefile
